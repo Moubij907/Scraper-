@@ -37,3 +37,39 @@ OBFUSCATED_EMAIL_RE = re.compile(
     r'([a-zA-Z]{2,})',
     re.IGNORECASE,
 )
+
+# ── Website issue checks ────────────────────────────────────────────────────────
+WEBSITE_CHECK_TIMEOUT_MS = 10000   # timeout for homepage fetch when checking website issues
+SLOW_SITE_THRESHOLD_SEC  = 3.0     # load time above this counts as a "slow site" issue
+ANALYTICS_MARKERS = ['gtag', 'googletagmanager', 'google-analytics', 'fbq(']
+
+# ── Company Profile enrichment ───────────────────────────────────────────────────
+ENABLE_COMPANY_PROFILE = True       # set False to skip profile scraping for faster runs
+SERVICE_PATHS = ['/services', '/our-services', '/products', '/what-we-do']
+SOCIAL_DOMAINS = {
+    "facebook":  ["facebook.com"],
+    "instagram": ["instagram.com"],
+    "linkedin":  ["linkedin.com/company"],
+    "twitter":   ["twitter.com", "x.com"],
+    "tiktok":    ["tiktok.com"],
+}
+
+# ── Rich Company Profile enrichment ─────────────────────────────────────────────
+ENABLE_RICH_PROFILE      = True    # review snippets, photo count, years-in-business estimate
+REVIEW_SNIPPET_COUNT     = 3
+REVIEW_SNIPPET_MAX_CHARS = 120
+
+# ── Email recovery via social pages (no-website leads) ──────────────────────────
+# Best-effort — Facebook/Instagram block headless browsers often, so expect gaps.
+ENABLE_SOCIAL_EMAIL_RECOVERY = False
+SOCIAL_LOOKUP_DELAY_SEC      = 2.5   # pause between lookup attempts to reduce blocking
+SOCIAL_LOOKUP_MAX_RETRIES    = 2
+SOCIAL_SEARCH_ENGINE_URL     = "https://duckduckgo.com/html/?q="
+
+# ── Website "what needs updating" summary ───────────────────────────────────────
+ENABLE_UPDATE_SUMMARY = True
+
+# ── AI-generated outreach pitch ──────────────────────────────────────────────────
+ENABLE_AI_PITCH  = False           # calls the Anthropic API per lead — set ANTHROPIC_API_KEY to use
+AI_PITCH_MODEL   = "claude-sonnet-5"
+AI_PITCH_TIMEOUT = 15
